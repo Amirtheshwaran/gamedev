@@ -8,6 +8,7 @@ No file means no slot, just the flat panel, so nothing breaks while these are em
 | ----------------- | ----------------------- |
 | Service           | `service.mp4`           |
 | Silk Lounge       | `silk-lounge.mp4`       |
+| Marionette's Ascent | `marionettes-ascent.mp4` |
 | Untitled Ski Game | `ski-game.mp4`          |
 | NERV Tracker      | `nerv-tracker.mp4`      |
 

@@ -198,8 +198,8 @@ section{position:relative}
 .sec-head .sec-rule{flex:1;height:1px;background:var(--hair)}
 
 /* ================= works ================= */
-/* scroll length gives each of the five cards about the same dwell */
-#works{height:300vh}
+/* scroll length gives each of the six cards about the same dwell */
+#works{height:360vh}
 html.touch #works .works-pin{position:sticky;top:0}
 .works-pin{position:relative;height:100vh;overflow:hidden;will-change:transform}
 .works-rail{
@@ -269,7 +269,8 @@ html.touch #works .works-pin{position:sticky;top:0}
 .prev-ski{background-image:url("art-9548776.jpg");background-position:50% 44%}
 .prev-nerv{background-image:url("art-9599953.png");background-position:44% 38%}
 .prev-gait{background-image:url("art-10137687.png");background-position:72% 52%}
-.prev-service,.prev-silk,.prev-ski,.prev-nerv,.prev-gait{
+.prev-marionette{background-image:url("art-10137684.png");background-position:78% 52%}
+.prev-service,.prev-silk,.prev-ski,.prev-nerv,.prev-gait,.prev-marionette{
   background-size:cover;
   background-repeat:no-repeat;
   background-color:#0e1522;
@@ -473,7 +474,7 @@ a.wcard-tilt{color:inherit;cursor:pointer}
     <li><a href="#about" data-goto="about">about</a></li>
     <li><a href="#skills" data-goto="skills">skills</a></li>
   </ul>
-  <a class="nav-cta magnetic" href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+  <a class="nav-cta magnetic" href="resume-gamedev.pdf" target="_blank" rel="noopener">Resume ↗</a>
 </nav>
 
 <!-- ================= page (virtual scroll) ================= -->
@@ -496,7 +497,7 @@ a.wcard-tilt{color:inherit;cursor:pointer}
     <h2 class="visually-hidden">Selected works</h2>
     <div class="works-pin">
     <div class="works-rail" aria-hidden="true"><span>WORKS</span></div>
-    <div class="works-count" id="works-count">01 / 05</div>
+    <div class="works-count" id="works-count">01 / 06</div>
     <div class="carousel-stage" id="stage">
     <div id="carousel">
 
@@ -506,7 +507,7 @@ a.wcard-tilt{color:inherit;cursor:pointer}
               <div class="wcard-body">
                 <span class="wcard-date">2026 &middot; IN DEV</span>
                 <h3 class="wcard-title">SERVICE</h3>
-                <p class="wcard-desc">Solo first-person horror game in Unity 6 on URP. The thing chasing you navigates on NavMesh rather than a scripted patrol route, so it comes at you by position instead of on a timer, and there's a drivable car for breaking line of sight and covering ground between locations. Level design, lighting, audio, and the chase loop are all mine.</p>
+                <p class="wcard-desc">Solo first-person horror game in Unity 6 on URP. The creature hunts on a 6-state pursuit state machine over NavMesh, with a look-away encounter that punishes movement and ties your escape to getting the car's ignition running. Five explorable properties, three playable shifts, and 34 Editor scripts for scene setup and layout checks, plus a command-line smoke test that plays the real loop and builds the Windows player.</p>
                 <div class="wcard-tags"><i>unity_6</i><i>urp</i><i>navmesh_ai</i></div>
                 <span class="wcard-link">VIEW PROJECT &#8599;</span>
               </div>
@@ -519,42 +520,54 @@ a.wcard-tilt{color:inherit;cursor:pointer}
               <div class="wcard-body">
                 <span class="wcard-date">2025 &middot; RELEASED</span>
                 <h3 class="wcard-title">SILK LOUNGE</h3>
-                <p class="wcard-desc">2D platformer built in GameMaker, where I was both the programmer and the director. I wrote the movement, collision, and level logic, and set the direction for how the game should feel to play and what it was supposed to be about. Getting a jump arc that feels right takes far more iterations than it has any business taking. Out now on itch.io.</p>
-                <div class="wcard-tags"><i>gamemaker</i><i>gml</i><i>2d_platformer</i></div>
+                <p class="wcard-desc">1930s speakeasy platformer in GameMaker, where I led a team of 4 as programmer and director. Three-state player controller with run, web swing, and wall stick, four enemy types, and a boss fight. Rebindable controls, selectable color filter shaders in GLSL with settings saved to JSON, a persistent top-10 score table with name entry, and debug commands so playtesting didn't crawl. Out now on itch.io.</p>
+                <div class="wcard-tags"><i>gamemaker</i><i>gml</i><i>glsl</i></div>
                 <span class="wcard-link">PLAY ON ITCH &#8599;</span>
               </div>
             </a>
           </article>
 
           <article class="wcard" data-i="2">
-            <a class="wcard-tilt" href="https://github.com/tylerJordan223/UntitledSkiGame" target="_blank" rel="noopener">
-              <div class="wcard-prev prev-ski" data-glyph="FIG.03" data-media="media/ski-game.mp4"></div>
+            <div class="wcard-tilt">
+              <div class="wcard-prev prev-marionette" data-glyph="FIG.03" data-media="media/marionettes-ascent.mp4"></div>
               <div class="wcard-body">
-                <span class="wcard-date">2026 &middot; TEAM OF 3</span>
-                <h3 class="wcard-title">UNTITLED SKI GAME</h3>
-                <p class="wcard-desc">Unity ski game built by three of us. I own the scoring and trick systems: reading rotations and grabs off the player in the air, chaining them into combos, and scoring a run on how clean the landing is. Tuning the numbers so a risky trick actually pays off without letting one lucky run break the scoreboard took longer than writing the systems did.</p>
-                <div class="wcard-tags"><i>unity</i><i>c_sharp</i><i>scoring_systems</i></div>
-                <span class="wcard-link">VIEW PROJECT &#8599;</span>
+                <span class="wcard-date">2025 &middot; FIRST GAME</span>
+                <h3 class="wcard-title">MARIONETTE'S ASCENT</h3>
+                <p class="wcard-desc">Touhou-style bullet hell in GameMaker, and the first game I ever built. Modular object hierarchies for the player, enemies, bullets, and bosses, finite state machines driving the enemy AI, and phase-based difficulty that escalates as a fight runs on. Bullet pooling keeps the frame rate up once the screen fills, which in a bullet hell is most of the time.</p>
+                <div class="wcard-tags"><i>gamemaker</i><i>gml</i><i>bullet_hell</i></div>
               </div>
-            </a>
+            </div>
           </article>
 
           <article class="wcard" data-i="3">
-            <a class="wcard-tilt" href="https://github.com/Amirtheshwaran/nerv-tracker" target="_blank" rel="noopener">
-              <div class="wcard-prev prev-nerv" data-glyph="FIG.04" data-media="media/nerv-tracker.mp4"></div>
+            <a class="wcard-tilt" href="https://github.com/tylerJordan223/UntitledSkiGame" target="_blank" rel="noopener">
+              <div class="wcard-prev prev-ski" data-glyph="FIG.04" data-media="media/ski-game.mp4"></div>
               <div class="wcard-body">
-                <span class="wcard-date">2026 &middot; SHIPPED</span>
-                <h3 class="wcard-title">NERV TRACKER</h3>
-                <p class="wcard-desc">Real-time orbit visualizer in Three.js that renders 14,800+ satellites from live tracking data, propagating every orbit in the browser. Custom GLSL shaders draw the points and the atmosphere so the whole field stays on the GPU instead of getting rebuilt on the CPU each frame, which is the only reason it holds frame rate at that count.</p>
-                <div class="wcard-tags"><i>three_js</i><i>glsl</i><i>webgl</i></div>
+                <span class="wcard-date">2026 &middot; TEAM OF 3</span>
+                <h3 class="wcard-title">UNTITLED SKI GAME</h3>
+                <p class="wcard-desc">Unity ski game built by three of us. I own the scoring and trick systems: speed-scaled points, a combo multiplier up to 10x that decays at low speed and breaks on collision, and ramp-based trick detection off airborne inputs. Also the main and pause menus, a ski lift teleport with a fade transition, and a debug HUD. Traced trick landings that failed only in builds to a script execution order race.</p>
+                <div class="wcard-tags"><i>unity</i><i>c_sharp</i><i>cinemachine</i></div>
                 <span class="wcard-link">VIEW PROJECT &#8599;</span>
               </div>
             </a>
           </article>
 
           <article class="wcard" data-i="4">
+            <a class="wcard-tilt" href="https://github.com/Amirtheshwaran/nerv-tracker" target="_blank" rel="noopener">
+              <div class="wcard-prev prev-nerv" data-glyph="FIG.05" data-media="media/nerv-tracker.mp4"></div>
+              <div class="wcard-body">
+                <span class="wcard-date">2026 &middot; SHIPPED</span>
+                <h3 class="wcard-title">NERV TRACKER</h3>
+                <p class="wcard-desc">Real-time orbit visualizer in TypeScript and Three.js rendering 14,800+ live satellites and close-approach asteroids, propagating orbits with SGP4 in a Web Worker and handing positions back as transferable Float32Array buffers so the main thread stays smooth. Custom GLSL for distance-scaled point sprites, banded planet surfaces, and rings, plus a click-to-track camera with time warp.</p>
+                <div class="wcard-tags"><i>three_js</i><i>glsl</i><i>webgl</i></div>
+                <span class="wcard-link">VIEW PROJECT &#8599;</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="wcard" data-i="5">
             <a class="wcard-tilt" href="https://github.com/PritomKumarPaul/gait_tracking" target="_blank" rel="noopener">
-              <div class="wcard-prev prev-gait" data-glyph="FIG.05"></div>
+              <div class="wcard-prev prev-gait" data-glyph="FIG.06"></div>
               <div class="wcard-body">
                 <span class="wcard-date">2026 &middot; DEPLOYED</span>
                 <h3 class="wcard-title">GAIT RE-ID</h3>
@@ -590,12 +603,12 @@ a.wcard-tilt{color:inherit;cursor:pointer}
       </div>
       <div class="about-body rv">
         <p><b>I go by Amir.</b> I make games, and I write the systems underneath them. Unity and GameMaker mostly, solo or in small teams.</p>
-        <p>Right now that's <b>Service</b>, a first-person horror game I'm building alone in Unity 6. The thing hunting you runs on NavMesh instead of a patrol route, so it comes at you by position rather than on a timer, and that one decision changed how the whole game plays. Before that I programmed and directed <b>Silk Lounge</b>, a 2D platformer in GameMaker, and built the trick and scoring systems on a ski game with two other people.</p>
-        <p>The other half is graphics and engineering. I wrote custom GLSL for a satellite tracker that keeps 14,800+ orbits on the GPU, and I'm doing my MS in Computer Science at <b>UNC Charlotte</b>, graduating May 2027, after a BTech in AI &amp; ML from SRM IST Chennai. Two internships at Drata IT Solutions, first on Python APIs and then on cloud infrastructure, GKE, Cloud Run, and Terraform. None of that is game work, but knowing how a build pipeline and a profiler behave has never once hurt.</p>
+        <p>Right now that's <b>Service</b>, a first-person horror game I'm building alone in Unity 6. The creature runs a 6-state pursuit machine over NavMesh instead of a patrol route, so it comes at you by position rather than on a timer, and that one decision changed how the whole game plays. Before that I led a team of 4 as programmer and director on <b>Silk Lounge</b>, a 1930s speakeasy platformer in GameMaker, and built the trick and scoring systems on a ski game with two other people. It started with <b>Marionette’s Ascent</b>, a Touhou-style bullet hell that taught me object pooling the hard way.</p>
+        <p>The other half is graphics and engineering. I wrote custom GLSL for a satellite tracker that keeps 14,800+ orbits on the GPU, and I'm doing my MS in Computer Science at <b>UNC Charlotte</b>, graduating May 2027, after a BTech in AI &amp; ML from SRM IST Chennai. Two internships at Drata IT Solutions, first on Python APIs and then on cloud infrastructure, GKE, Cloud Run, and Terraform, and right now I TA frontend web development for 118 students. None of that is game work, but knowing how a build pipeline and a profiler behave has never once hurt.</p>
         <p>What I care about is feel. A jump arc, a chase that reads as intelligent, a score that rewards the risky line. That part only comes from playing it over and over and changing numbers until it's right.</p>
         <p class="sig">// currently: gameplay, systems, and graphics roles</p>
         <div class="about-facts">
-          <div class="fact"><b>03</b><span>GAMES SHIPPED OR IN BUILD</span></div>
+          <div class="fact"><b>04</b><span>GAMES SHIPPED OR IN BUILD</span></div>
           <div class="fact"><b>03</b><span>ENGINES &middot; UNITY / GAMEMAKER / UE5</span></div>
           <div class="fact"><b>15+</b><span>PROJECTS SHIPPED OVERALL</span></div>
         </div>
@@ -611,10 +624,10 @@ a.wcard-tilt{color:inherit;cursor:pointer}
       <span class="sec-rule"></span>
     </div>
     <div class="skill-rows rv">
-      <div class="skill-row"><span class="skill-cat">ENGINES</span><div class="skill-tags"><i>unity_6</i><i>unreal_engine_5</i><i>gamemaker</i></div></div>
-      <div class="skill-row"><span class="skill-cat">GAMEPLAY</span><div class="skill-tags"><i>c_sharp</i><i>gml</i><i>navmesh_ai</i><i>player_movement</i><i>collision</i><i>scoring_systems</i></div></div>
-      <div class="skill-row"><span class="skill-cat">GRAPHICS</span><div class="skill-tags"><i>glsl</i><i>hlsl</i><i>urp</i><i>three_js</i><i>webgl</i><i>shaders</i></div></div>
-      <div class="skill-row"><span class="skill-cat">ENGINEERING</span><div class="skill-tags"><i>c_plus_plus</i><i>python</i><i>java</i><i>typescript</i><i>react</i><i>aws</i><i>docker</i></div></div>
+      <div class="skill-row"><span class="skill-cat">ENGINES</span><div class="skill-tags"><i>unity_6</i><i>unreal_engine</i><i>ue4</i><i>ue5</i><i>gamemaker</i></div></div>
+      <div class="skill-row"><span class="skill-cat">GAMEPLAY</span><div class="skill-tags"><i>c_sharp</i><i>gml</i><i>navmesh_ai</i><i>state_machines</i><i>object_pooling</i><i>player_controllers</i><i>camera_systems</i><i>save_systems</i><i>ui_menus</i></div></div>
+      <div class="skill-row"><span class="skill-cat">GRAPHICS</span><div class="skill-tags"><i>glsl</i><i>hlsl</i><i>urp</i><i>three_js</i><i>webgl</i><i>editor_scripting</i></div></div>
+      <div class="skill-row"><span class="skill-cat">ENGINEERING</span><div class="skill-tags"><i>c_plus_plus</i><i>python</i><i>java</i><i>typescript</i><i>sql</i><i>docker</i><i>kubernetes</i><i>terraform</i><i>gcp</i><i>aws</i></div></div>
       <div class="skill-row"><span class="skill-cat">TOOLS</span><div class="skill-tags"><i>git</i><i>linux</i><i>itch_io</i></div></div>
     </div>
   </section>
@@ -629,7 +642,7 @@ a.wcard-tilt{color:inherit;cursor:pointer}
       <a class="magnetic" href="mailto:amirthesh14@gmail.com"><b>mail /</b> amirthesh14@gmail.com ↗</a>
       <a class="magnetic" href="https://collectorsincorporated.itch.io/silk-lounge" target="_blank" rel="noopener"><b>itch /</b> collectorsincorporated.itch.io ↗</a>
       <a class="magnetic" href="https://amirtheshwaran.github.io/" target="_blank" rel="noopener"><b>swe /</b> software portfolio ↗</a>
-      <a class="magnetic" href="resume.pdf" target="_blank" rel="noopener"><b>cv /</b> resume.pdf ↗</a>
+      <a class="magnetic" href="resume-gamedev.pdf" target="_blank" rel="noopener"><b>cv /</b> resume-gamedev.pdf ↗</a>
     </div>
     <div class="foot-fine rv">
       <span>© 2026 AMIRTHESHWARAN NAVANEETHAKRISHNAN</span>
@@ -754,7 +767,7 @@ var mobileWorks = matchMedia("(max-width:680px)");
 var TOTAL = pad2(cards.length);
 
 function pad2(n){ return (n < 10 ? "0" : "") + n; }
-function setRadius(){ RADIUS = vw < 900 ? 270 : 310; }
+function setRadius(){ RADIUS = vw < 900 ? 340 : 430; }
 setRadius();
 
 /* ---------- gameplay media slots ----------
@@ -852,7 +865,7 @@ function renderCarousel(prog){
     var c = Math.cos(rad);
     if (c > bestCos){ bestCos = c; best = i; }
     card.style.transform = "rotateY(" + ang + "deg) translateZ(" + RADIUS + "px)";
-    card.style.opacity = (0.05 + 0.95 * Math.pow(Math.max(0, c), 0.75)).toFixed(3);
+    card.style.opacity = (0.05 + 0.95 * Math.pow(Math.max(0, c), 1.2)).toFixed(3);
     var inner = card.firstElementChild;
     var s = 0.86 + 0.22 * Math.max(0, c);
     var tx = 0, ty = 0;
