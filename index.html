@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amirthesh | Game Developer</title>
+<meta name="description" content="Game development portfolio of Amirtheshwaran Navaneethakrishnan (Amir). First-person horror in Unity 6, a GameMaker platformer, gameplay and trick systems, and real-time graphics work in GLSL and Three.js.">
+<meta name="theme-color" content="#0b101b">
+<link rel="canonical" href="https://amirtheshwaran.github.io/gamedev/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070c16'/%3E%3Cpath d='M14 52 L32 12 L50 52 M21.5 36 H42.5' stroke='%239ecbf0' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amirtheshwaran.github.io/gamedev/">
+<meta property="og:title" content="Amirthesh | Game Developer">
+<meta property="og:description" content="Unity 6, GameMaker, and real-time graphics. Gameplay systems, pursuit AI, and shaders, with the engineering background underneath.">
+<meta property="og:image" content="https://amirtheshwaran.github.io/gamedev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Amirthesh | Game Developer">
+<meta name="twitter:description" content="Unity 6, GameMaker, and real-time graphics. Gameplay systems, pursuit AI, and shaders.">
+<meta name="twitter:image" content="https://amirtheshwaran.github.io/gamedev/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Amirtheshwaran Navaneethakrishnan",
+  "alternateName": "Amir",
+  "url": "https://amirtheshwaran.github.io/gamedev/",
+  "jobTitle": "Game Developer",
+  "email": "mailto:amirthesh14@gmail.com",
+  "sameAs": [
+    "https://github.com/Amirtheshwaran",
+    "https://www.linkedin.com/in/amirtheshn/"
+  ],
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "UNC Charlotte" },
+    { "@type": "CollegeOrUniversity", "name": "SRM Institute of Science and Technology" }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ================= tokens ================= */
+:root{
+  --ink:#ffffff;
+  --dim:#9198a3;
+  --faint:#55595f;
+  --blue:#4d7fc0;
+  --blue-glow:#9ecbf0;
+  --hair:rgba(255,255,255,.12);
+  --mono:"Cascadia Mono","Cascadia Code",ui-monospace,Consolas,"SF Mono",Menlo,monospace;
+  --disp:"Unbounded","Arial Narrow",sans-serif;
+  --jp:"Noto Sans JP",sans-serif;
+  --gold:#e8c87a;
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-scroll::after{ animation:none; opacity:.5; }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#0b101b}
+html,body{height:100%}
+body{
+  background:#0b101b;color:var(--ink);
+  font-family:var(--mono);font-size:13px;line-height:1.7;
+  letter-spacing:.02em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:1px solid var(--blue-glow);outline-offset:3px}
+
+/* ================= fixed layers ================= */
+
+/* ================= virtual scroll ================= */
+#page{position:fixed;top:0;left:0;width:100%;z-index:10;will-change:transform}
+html.touch #page{position:static;will-change:auto}
+#spacer{width:1px}
+html.touch #spacer{display:none}
+
+/* ================= intro — waterdrop ================= */
+#intro{
+  position:fixed;inset:0;z-index:100;
+  background:#0b101b;
+  display:flex;align-items:center;justify-content:center;
+}
+#intro svg{width:min(72vmin,540px);overflow:visible}
+#intro.gone{display:none}
+
+/* ================= nav ================= */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 28px;
+  mix-blend-mode:normal;
+}
+.nav-logo{
+  font-family:var(--disp);font-weight:800;font-size:13px;letter-spacing:.24em;
+  line-height:1;padding-top:2px;color:var(--ink);
+}
+.nav-links{
+  position:absolute;left:50%;transform:translateX(-50%);
+  display:flex;gap:34px;list-style:none;
+  font-size:12px;letter-spacing:.18em;
+}
+.nav-links a{color:var(--dim);transition:color .25s}
+.nav-links a:hover{color:var(--blue-glow)}
+.nav-links a::before{content:"/ ";color:var(--faint)}
+.nav-cta{
+  display:inline-block;border:1px solid var(--hair);border-radius:99px;
+  padding:9px 20px;font-size:11px;letter-spacing:.16em;
+  transition:border-color .3s,background .3s,color .3s;
+  will-change:transform;
+}
+.nav-cta:hover{border-color:#fff;background:#fff;color:#000}
+@media (max-width:680px){
+  .nav-links{gap:18px;font-size:10px}
+  #nav{padding:16px 16px}
+  .nav-cta{padding:7px 13px;font-size:10px}
+}
+@media (max-width:560px){
+  .nav-links{display:none}
+}
+
+/* ================= hero ================= */
+#hero{position:relative;height:100vh;overflow:hidden}
+.hero-art{
+  position:absolute;top:0;right:0;bottom:0;width:min(64vw,780px);
+  background:url("art-9729298.png") center/cover no-repeat;
+  opacity:.88;pointer-events:none;
+  -webkit-mask-image:radial-gradient(78% 88% at 66% 46%,#000 52%,transparent 97%);
+  mask-image:radial-gradient(78% 88% at 66% 46%,#000 52%,transparent 97%);
+}
+@media (max-width:760px){
+  .hero-art{width:100vw;opacity:.55}
+}
+.hero-name{
+  position:absolute;top:50%;left:50%;z-index:2;
+  font-family:var(--disp);font-weight:800;
+  font-size:clamp(2.75rem,10vw,8.5rem);
+  letter-spacing:.03em;line-height:1;color:var(--ink);
+  white-space:nowrap;pointer-events:none;
+}
+@media (max-width:560px){
+  .hero-name{font-size:clamp(2.2rem,13vw,3.4rem)}
+}
+.hero-meta{
+  position:absolute;left:28px;bottom:30px;z-index:12;
+  font-size:10px;letter-spacing:.22em;color:var(--dim);
+  display:flex;flex-direction:column;gap:4px;
+}
+.hero-meta em{font-style:normal;color:var(--faint)}
+.hero-scroll{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);
+  font-size:9px;letter-spacing:.4em;color:var(--faint);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.hero-scroll::after{
+  content:"";width:1px;height:34px;
+  background:linear-gradient(#fff,transparent);
+  animation:scrollpulse 1.8s ease-in-out infinite;
+}
+@keyframes scrollpulse{0%,100%{opacity:.15;transform:scaleY(.6)}50%{opacity:.9;transform:scaleY(1)}}
+@media (max-width:560px){.hero-scroll{display:none}}
+.hero-coord{
+  position:absolute;right:28px;bottom:30px;
+  font-size:10px;letter-spacing:.18em;color:var(--faint);text-align:right;
+}
+.hero-jp{
+  position:absolute;left:50%;top:64%;transform:translateX(-50%);z-index:12;
+  font-family:var(--jp);font-size:12px;letter-spacing:.52em;color:var(--dim);
+  display:flex;flex-direction:column;align-items:center;gap:7px;white-space:nowrap;
+}
+.hero-jp span{font-size:9px;letter-spacing:.4em;color:var(--faint)}
+@media (max-width:1100px){.hero-coord{display:none}}
+
+/* ================= section shell ================= */
+section{position:relative}
+.sec-head{
+  display:flex;align-items:baseline;gap:18px;
+  padding:0 28px;margin-bottom:42px;
+}
+.sec-head h2{
+  font-family:var(--disp);font-weight:800;
+  font-size:clamp(26px,4.4vw,56px);letter-spacing:.06em;line-height:1;
+}
+.sec-head .sec-no{font-size:10px;letter-spacing:.3em;color:var(--faint)}
+.sec-head .sec-jp{font-family:var(--jp);font-size:11px;letter-spacing:.34em;color:var(--faint)}
+.sec-head .sec-rule{flex:1;height:1px;background:var(--hair)}
+
+/* ================= works ================= */
+/* scroll length gives each of the five cards about the same dwell */
+#works{height:300vh}
+html.touch #works .works-pin{position:sticky;top:0}
+.works-pin{position:relative;height:100vh;overflow:hidden;will-change:transform}
+.works-rail{
+  position:absolute;left:0;top:0;bottom:0;width:56px;z-index:5;
+  border-right:1px solid var(--hair);
+  background:
+    repeating-linear-gradient(0deg,transparent 0 11px,var(--hair) 11px 12px) right/8px 100% no-repeat,
+    repeating-linear-gradient(0deg,transparent 0 59px,rgba(255,255,255,.3) 59px 60px) right/16px 100% no-repeat;
+}
+.works-rail span{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%) rotate(180deg);
+  writing-mode:vertical-rl;
+  font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:.42em;
+}
+.works-count{
+  position:absolute;right:26px;top:96px;z-index:5;
+  font-size:10px;letter-spacing:.24em;color:var(--dim);
+  font-variant-numeric:tabular-nums;
+}
+.works-hint{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;
+  font-size:9px;letter-spacing:.34em;color:var(--faint);
+}
+.carousel-stage{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  /* 1700 + a wider ring radius: 10 cards fit without the neighbours clipping
+     the centre card, and the centre card projects at the same size as before */
+  perspective:1300px;perspective-origin:50% 46%;
+  cursor:grab;touch-action:pan-y;
+}
+.carousel-stage.dragging{cursor:grabbing}
+#carousel{
+  position:relative;width:0;height:0;transform-style:preserve-3d;
+  /* resting lean (no-JS fallback) — JS drives a live floating tilt */
+  transform:rotateX(8deg) rotateZ(-5deg);
+}
+.wcard{
+  position:absolute;left:-160px;top:-215px;width:320px;height:430px;
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+}
+.wcard-tilt{
+  width:100%;height:100%;
+  border:1px solid var(--hair);background:rgba(6,10,20,.9);
+  display:flex;flex-direction:column;
+  transition:border-color .4s;
+  will-change:transform;
+}
+.wcard.center .wcard-tilt{border-color:rgba(158,203,240,.55)}
+.wcard-prev{
+  height:185px;position:relative;overflow:hidden;
+  border-bottom:1px solid var(--hair);
+  background:#0a1220;
+}
+.wcard-prev::after{
+  content:attr(data-glyph);
+  position:absolute;right:12px;bottom:6px;
+  font-size:11px;letter-spacing:.2em;color:#eef4fa;
+  text-shadow:0 1px 5px rgba(0,0,0,.75);
+}
+/* card art — andsproject anime series (Pixabay, free license), sized past
+   the frame so the hover tilt can parallax inside each print */
+.prev-service{background-image:url("art-9599933.png");background-position:50% 44%}
+.prev-silk{background-image:url("art-9622109.png");background-position:40% 64%}
+.prev-ski{background-image:url("art-9548776.jpg");background-position:50% 44%}
+.prev-nerv{background-image:url("art-9599953.png");background-position:44% 38%}
+.prev-gait{background-image:url("art-10137687.png");background-position:72% 52%}
+.prev-service,.prev-silk,.prev-ski,.prev-nerv,.prev-gait{
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-color:#0e1522;
+}
+/* Service is a horror game. Its print is the only bright one in the set, so
+   it gets graded down until the card reads cold instead of serene. */
+.prev-service::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(4,7,14,.50),rgba(4,7,14,.84));
+}
+
+/* gameplay slot — JS drops a <video>/<img> in from data-media and fades it
+   over the panel. missing file just leaves the panel alone, no broken icon. */
+.wcard-media{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;opacity:0;transition:opacity .6s ease;
+}
+.wcard-media.ready{opacity:1}
+.wcard-body{flex:1;display:flex;flex-direction:column;padding:16px 16px 14px;gap:8px}
+.wcard-date{font-size:10px;letter-spacing:.26em;color:var(--faint)}
+.wcard-title{
+  font-family:var(--disp);font-weight:800;
+  font-size:17px;letter-spacing:.08em;line-height:1.25;
+}
+a.wcard-tilt{color:inherit;cursor:pointer}
+.wcard-desc{
+  font-size:10.5px;line-height:1.55;color:var(--dim);flex:1;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;
+}
+.wcard-tags{display:flex;flex-wrap:wrap;gap:6px}
+.wcard-tags i{
+  font-style:normal;font-size:9.5px;letter-spacing:.06em;
+  border:1px solid var(--hair);padding:2.5px 8px;color:var(--dim);
+}
+.wcard-link{
+  align-self:flex-start;margin-top:2px;
+  font-size:10px;letter-spacing:.22em;color:var(--dim);
+  border-bottom:1px solid var(--hair);padding-bottom:2px;
+  transition:color .3s,border-color .3s;
+}
+.wcard-link:hover{color:#fff;border-color:#fff}
+.more-works{
+  position:absolute;right:26px;bottom:26px;z-index:5;
+  font-size:11px;letter-spacing:.22em;color:var(--dim);
+  border-bottom:1px solid var(--hair);padding-bottom:4px;
+  transition:color .3s,border-color .3s;will-change:transform;display:inline-block;
+}
+.more-works:hover{color:#fff;border-color:#fff}
+@media (max-width:680px){
+  .works-rail{width:34px}
+  .works-rail span{font-size:14px}
+  /* device switch: 3D carousel becomes a native swipe deck */
+  #works{height:auto}
+  .works-pin{height:100vh}
+  .carousel-stage{
+    perspective:none;display:block;
+    overflow-x:auto;overflow-y:hidden;
+    touch-action:pan-x pan-y;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .carousel-stage::-webkit-scrollbar{display:none}
+  #carousel{
+    position:static;width:max-content;height:100%;
+    display:flex;align-items:center;gap:16px;
+    padding:0 20vw 0 calc(20vw + 40px);
+    transform:none;transform-style:flat;
+  }
+  .wcard{
+    position:static;width:262px;height:400px;flex:0 0 auto;
+    transform:none!important;opacity:1!important;
+    scroll-snap-align:center;
+  }
+  .wcard-tilt{transform:none!important}
+  .wcard .wcard-tilt{border-color:rgba(255,255,255,.3)}
+  .wcard-prev{height:150px}
+}
+
+/* ================= about ================= */
+#about{padding:22vh 0 16vh}
+.about-grid{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);
+  gap:48px;padding:0 28px;max-width:1200px;margin:0 auto;
+}
+.about-left{font-size:10px;letter-spacing:.22em;color:var(--faint);display:flex;flex-direction:column;gap:10px}
+.about-art{
+  display:block;margin-top:20px;aspect-ratio:1;max-width:340px;
+  background:url("art-10137688.png") center/cover no-repeat;
+  border:1px solid var(--hair);
+}
+.about-left b{color:var(--dim);font-weight:400}
+.about-body{max-width:62ch}
+.about-body p{margin-bottom:1.3em;color:#c8cedb}
+.about-body p b{color:#fff;font-weight:400}
+.about-body .sig{color:var(--faint);font-size:11px;letter-spacing:.14em}
+.about-facts{
+  margin-top:38px;border-top:1px solid var(--hair);
+  display:grid;grid-template-columns:repeat(3,1fr);
+}
+.fact{padding:16px 14px 0;border-right:1px solid var(--hair)}
+.fact:last-child{border-right:0}
+.fact b{
+  display:block;font-family:var(--disp);font-weight:800;
+  font-size:24px;letter-spacing:.04em;line-height:1.2;
+}
+.fact span{font-size:9.5px;letter-spacing:.18em;color:var(--faint)}
+@media (max-width:860px){
+  .about-grid{grid-template-columns:1fr;gap:26px}
+}
+
+/* ================= skills ================= */
+#skills{padding:10vh 0 18vh}
+.skill-rows{padding:0 28px;max-width:1200px;margin:0 auto}
+.skill-row{
+  display:grid;grid-template-columns:150px 1fr;gap:20px;
+  padding:16px 0;border-bottom:1px solid var(--hair);
+  align-items:baseline;
+}
+.skill-row:first-child{border-top:1px solid var(--hair)}
+.skill-cat{font-size:10px;letter-spacing:.26em;color:var(--faint)}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+.skill-tags i{
+  font-style:normal;font-size:11px;letter-spacing:.04em;color:var(--dim);
+  border:1px solid transparent;padding:3px 10px;
+  transition:color .25s,border-color .25s;
+}
+.skill-tags i:hover{color:#fff;border-color:var(--hair)}
+@media (max-width:680px){.skill-row{grid-template-columns:1fr;gap:8px;padding:13px 0}}
+
+/* ================= footer ================= */
+#footer{padding:16vh 28px 34px;position:relative}
+.foot-art{
+  position:absolute;right:52px;top:8vh;
+  width:min(300px,23vw);aspect-ratio:1;
+  background:url("art-8435329.png") center/cover no-repeat;
+  border:1px solid var(--hair);
+  transform:rotate(-2.5deg);
+  opacity:.94;pointer-events:none;
+}
+@media (max-width:1100px){.foot-art{display:none}}
+.foot-word{
+  font-family:var(--disp);font-weight:800;
+  font-size:clamp(30px,6.4vw,88px);letter-spacing:.03em;line-height:1.08;
+  margin-bottom:52px;
+}
+.foot-word em{font-style:normal;color:var(--blue-glow)}
+.foot-links{
+  display:flex;flex-wrap:wrap;gap:14px 44px;
+  border-top:1px solid var(--hair);padding-top:26px;
+}
+.foot-links a{
+  font-size:12px;letter-spacing:.14em;color:var(--dim);
+  transition:color .25s;will-change:transform;display:inline-block;
+}
+.foot-links a:hover{color:#fff}
+.foot-links a b{font-weight:400;color:var(--faint)}
+.foot-fine{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  margin-top:44px;font-size:9.5px;letter-spacing:.2em;color:var(--faint);
+}
+
+/* ================= magnetic ================= */
+.magnetic{transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.nav-cta.magnetic{transition:transform .35s cubic-bezier(.22,.61,.36,1),border-color .3s,background .3s,color .3s}
+
+/* ================= reveal ================= */
+.rv{opacity:0;transform:translateY(38px);filter:blur(10px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),filter 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none;filter:none}
+.rv .sec-rule{transform:scaleX(0);transform-origin:left center;transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .25s}
+.rv.in .sec-rule{transform:scaleX(1)}
+@media (prefers-reduced-motion: reduce){
+  .rv{opacity:1;transform:none;filter:none;transition:none}
+  .rv .sec-rule{transform:none;transition:none}
+}
+</style>
+
+</head>
+<body>
+<h1 class="visually-hidden">Amirthesh, Amirtheshwaran Navaneethakrishnan. Game developer working in Unity, GameMaker, and real-time graphics.</h1>
+
+<!-- ================= intro veil ================= -->
+<div id="intro" aria-hidden="true">
+  <svg viewBox="0 0 600 600" fill="none">
+    <circle class="in-drop" cx="300" cy="-24" r="7" fill="#9ecbf0"/>
+    <circle class="in-splash in-sp-a" cx="300" cy="300" r="3.5" fill="#9ecbf0" opacity="0"/>
+    <circle class="in-splash in-sp-b" cx="300" cy="300" r="3" fill="#9ecbf0" opacity="0"/>
+    <g stroke="#9ecbf0">
+      <circle class="in-rp" cx="300" cy="300" r="10" opacity="0"/>
+      <circle class="in-rp" cx="300" cy="300" r="10" opacity="0"/>
+      <circle class="in-rp" cx="300" cy="300" r="10" opacity="0"/>
+      <circle class="in-rp" cx="300" cy="300" r="10" opacity="0"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ================= nav ================= -->
+<nav id="nav" aria-label="Main">
+  <a href="#hero" class="nav-logo" data-goto="hero">AMIR</a>
+  <ul class="nav-links">
+    <li><a href="#works" data-goto="works">works</a></li>
+    <li><a href="#about" data-goto="about">about</a></li>
+    <li><a href="#skills" data-goto="skills">skills</a></li>
+  </ul>
+  <a class="nav-cta magnetic" href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+</nav>
+
+<!-- ================= page (virtual scroll) ================= -->
+<div id="page">
+
+  <section id="hero" aria-label="Intro">
+    <div class="hero-art" aria-hidden="true"></div>
+    <div class="hero-name" aria-hidden="true">AMIRTHESH</div>
+    <div class="hero-meta">
+      <span>GAME DEVELOPER</span>
+      <span><em>UNITY 6 · GAMEMAKER · UNREAL 5</em></span>
+      <span><em>GAMEPLAY / AI / SHADERS / TOOLS</em></span>
+    </div>
+    <div class="hero-scroll">SCROLL</div>
+    <div class="hero-jp">アミルテシュ<span>ゲーム デベロッパー</span></div>
+    <div class="hero-coord">35.3072° N, 80.7351° W<br>CLT · EST</div>
+  </section>
+
+  <section id="works" aria-label="Selected works">
+    <h2 class="visually-hidden">Selected works</h2>
+    <div class="works-pin">
+    <div class="works-rail" aria-hidden="true"><span>WORKS</span></div>
+    <div class="works-count" id="works-count">01 / 05</div>
+    <div class="carousel-stage" id="stage">
+    <div id="carousel">
+
+          <article class="wcard" data-i="0">
+            <a class="wcard-tilt" href="https://github.com/Amirtheshwaran/service" target="_blank" rel="noopener">
+              <div class="wcard-prev prev-service" data-glyph="FIG.01" data-media="media/service.mp4"></div>
+              <div class="wcard-body">
+                <span class="wcard-date">2026 &middot; IN DEV</span>
+                <h3 class="wcard-title">SERVICE</h3>
+                <p class="wcard-desc">Solo first-person horror game in Unity 6 on URP. The thing chasing you navigates on NavMesh rather than a scripted patrol route, so it comes at you by position instead of on a timer, and there's a drivable car for breaking line of sight and covering ground between locations. Level design, lighting, audio, and the chase loop are all mine.</p>
+                <div class="wcard-tags"><i>unity_6</i><i>urp</i><i>navmesh_ai</i></div>
+                <span class="wcard-link">VIEW PROJECT &#8599;</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="wcard" data-i="1">
+            <a class="wcard-tilt" href="https://collectorsincorporated.itch.io/silk-lounge" target="_blank" rel="noopener">
+              <div class="wcard-prev prev-silk" data-glyph="FIG.02" data-media="media/silk-lounge.mp4"></div>
+              <div class="wcard-body">
+                <span class="wcard-date">2025 &middot; RELEASED</span>
+                <h3 class="wcard-title">SILK LOUNGE</h3>
+                <p class="wcard-desc">2D platformer built in GameMaker, where I was both the programmer and the director. I wrote the movement, collision, and level logic, and set the direction for how the game should feel to play and what it was supposed to be about. Getting a jump arc that feels right takes far more iterations than it has any business taking. Out now on itch.io.</p>
+                <div class="wcard-tags"><i>gamemaker</i><i>gml</i><i>2d_platformer</i></div>
+                <span class="wcard-link">PLAY ON ITCH &#8599;</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="wcard" data-i="2">
+            <a class="wcard-tilt" href="https://github.com/tylerJordan223/UntitledSkiGame" target="_blank" rel="noopener">
+              <div class="wcard-prev prev-ski" data-glyph="FIG.03" data-media="media/ski-game.mp4"></div>
+              <div class="wcard-body">
+                <span class="wcard-date">2026 &middot; TEAM OF 3</span>
+                <h3 class="wcard-title">UNTITLED SKI GAME</h3>
+                <p class="wcard-desc">Unity ski game built by three of us. I own the scoring and trick systems: reading rotations and grabs off the player in the air, chaining them into combos, and scoring a run on how clean the landing is. Tuning the numbers so a risky trick actually pays off without letting one lucky run break the scoreboard took longer than writing the systems did.</p>
+                <div class="wcard-tags"><i>unity</i><i>c_sharp</i><i>scoring_systems</i></div>
+                <span class="wcard-link">VIEW PROJECT &#8599;</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="wcard" data-i="3">
+            <a class="wcard-tilt" href="https://github.com/Amirtheshwaran/nerv-tracker" target="_blank" rel="noopener">
+              <div class="wcard-prev prev-nerv" data-glyph="FIG.04" data-media="media/nerv-tracker.mp4"></div>
+              <div class="wcard-body">
+                <span class="wcard-date">2026 &middot; SHIPPED</span>
+                <h3 class="wcard-title">NERV TRACKER</h3>
+                <p class="wcard-desc">Real-time orbit visualizer in Three.js that renders 14,800+ satellites from live tracking data, propagating every orbit in the browser. Custom GLSL shaders draw the points and the atmosphere so the whole field stays on the GPU instead of getting rebuilt on the CPU each frame, which is the only reason it holds frame rate at that count.</p>
+                <div class="wcard-tags"><i>three_js</i><i>glsl</i><i>webgl</i></div>
+                <span class="wcard-link">VIEW PROJECT &#8599;</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="wcard" data-i="4">
+            <a class="wcard-tilt" href="https://github.com/PritomKumarPaul/gait_tracking" target="_blank" rel="noopener">
+              <div class="wcard-prev prev-gait" data-glyph="FIG.05"></div>
+              <div class="wcard-body">
+                <span class="wcard-date">2026 &middot; DEPLOYED</span>
+                <h3 class="wcard-title">GAIT RE-ID</h3>
+                <p class="wcard-desc">Not a game, but the closest thing to character tech I've written. Tracks a person across video, segments them into silhouettes, and matches their walk against other clips by cosine similarity on a gait embedding. Built on OpenGait, ByteTrack, and PaddleSeg, with a threshold sweep across checkpoints and parallel processing over GPUs. Running in a UNC Charlotte lab.</p>
+                <div class="wcard-tags"><i>python</i><i>opencv</i><i>tracking</i></div>
+                <span class="wcard-link">VIEW PROJECT &#8599;</span>
+              </div>
+            </a>
+          </article>
+
+    </div>
+    </div>
+    <a class="more-works magnetic" href="https://amirtheshwaran.github.io/" target="_blank" rel="noopener">Software Portfolio ↗</a>
+    <div class="works-hint">DRAG / SCROLL TO ROTATE</div>
+    </div>
+  </section>
+
+  <section id="about" aria-label="About">
+    <div class="sec-head rv">
+      <span class="sec-no">02</span>
+      <h2>ABOUT</h2>
+      <span class="sec-jp">アバウト</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="about-grid">
+      <div class="about-left rv">
+        <b>AMIRTHESHWARAN NAVANEETHAKRISHNAN</b>
+        <span>B. CHENNAI, IN</span>
+        <span>NOW / CHARLOTTE, NC</span>
+        <span>STATUS / OPEN TO GAME DEV ROLES</span>
+        <span>AVAILABLE / MAY 2027 &middot; SOONER FOR REMOTE</span>
+        <span class="about-art" aria-hidden="true"></span>
+      </div>
+      <div class="about-body rv">
+        <p><b>I go by Amir.</b> I make games, and I write the systems underneath them. Unity and GameMaker mostly, solo or in small teams.</p>
+        <p>Right now that's <b>Service</b>, a first-person horror game I'm building alone in Unity 6. The thing hunting you runs on NavMesh instead of a patrol route, so it comes at you by position rather than on a timer, and that one decision changed how the whole game plays. Before that I programmed and directed <b>Silk Lounge</b>, a 2D platformer in GameMaker, and built the trick and scoring systems on a ski game with two other people.</p>
+        <p>The other half is graphics and engineering. I wrote custom GLSL for a satellite tracker that keeps 14,800+ orbits on the GPU, and I'm doing my MS in Computer Science at <b>UNC Charlotte</b>, graduating May 2027, after a BTech in AI &amp; ML from SRM IST Chennai. Two internships at Drata IT Solutions, first on Python APIs and then on cloud infrastructure, GKE, Cloud Run, and Terraform. None of that is game work, but knowing how a build pipeline and a profiler behave has never once hurt.</p>
+        <p>What I care about is feel. A jump arc, a chase that reads as intelligent, a score that rewards the risky line. That part only comes from playing it over and over and changing numbers until it's right.</p>
+        <p class="sig">// currently: gameplay, systems, and graphics roles</p>
+        <div class="about-facts">
+          <div class="fact"><b>03</b><span>GAMES SHIPPED OR IN BUILD</span></div>
+          <div class="fact"><b>03</b><span>ENGINES &middot; UNITY / GAMEMAKER / UE5</span></div>
+          <div class="fact"><b>15+</b><span>PROJECTS SHIPPED OVERALL</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" aria-label="Skills">
+    <div class="sec-head rv">
+      <span class="sec-no">03</span>
+      <h2>SKILLS</h2>
+      <span class="sec-jp">スキル</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="skill-rows rv">
+      <div class="skill-row"><span class="skill-cat">ENGINES</span><div class="skill-tags"><i>unity_6</i><i>unreal_engine_5</i><i>gamemaker</i></div></div>
+      <div class="skill-row"><span class="skill-cat">GAMEPLAY</span><div class="skill-tags"><i>c_sharp</i><i>gml</i><i>navmesh_ai</i><i>player_movement</i><i>collision</i><i>scoring_systems</i></div></div>
+      <div class="skill-row"><span class="skill-cat">GRAPHICS</span><div class="skill-tags"><i>glsl</i><i>hlsl</i><i>urp</i><i>three_js</i><i>webgl</i><i>shaders</i></div></div>
+      <div class="skill-row"><span class="skill-cat">ENGINEERING</span><div class="skill-tags"><i>c_plus_plus</i><i>python</i><i>java</i><i>typescript</i><i>react</i><i>aws</i><i>docker</i></div></div>
+      <div class="skill-row"><span class="skill-cat">TOOLS</span><div class="skill-tags"><i>git</i><i>linux</i><i>itch_io</i></div></div>
+    </div>
+  </section>
+
+  <section id="footer" aria-label="Contact">
+    <h2 class="visually-hidden">Contact</h2>
+    <div class="foot-art" aria-hidden="true"></div>
+    <div class="foot-word rv">LET'S MAKE<br><em>A GAME.</em></div>
+    <div class="foot-links rv">
+      <a class="magnetic" href="https://github.com/Amirtheshwaran" target="_blank" rel="noopener"><b>gh /</b> github.com/Amirtheshwaran ↗</a>
+      <a class="magnetic" href="https://www.linkedin.com/in/amirtheshn/" target="_blank" rel="noopener"><b>in /</b> linkedin.com/in/amirtheshn ↗</a>
+      <a class="magnetic" href="mailto:amirthesh14@gmail.com"><b>mail /</b> amirthesh14@gmail.com ↗</a>
+      <a class="magnetic" href="https://collectorsincorporated.itch.io/silk-lounge" target="_blank" rel="noopener"><b>itch /</b> collectorsincorporated.itch.io ↗</a>
+      <a class="magnetic" href="https://amirtheshwaran.github.io/" target="_blank" rel="noopener"><b>swe /</b> software portfolio ↗</a>
+      <a class="magnetic" href="resume.pdf" target="_blank" rel="noopener"><b>cv /</b> resume.pdf ↗</a>
+    </div>
+    <div class="foot-fine rv">
+      <span>© 2026 AMIRTHESHWARAN NAVANEETHAKRISHNAN</span>
+      <span>BUILT WITH GSAP · NO FRAMEWORKS · NO BUILD STEP</span>
+    </div>
+  </section>
+
+</div>
+<div id="spacer" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+/* ============================================================
+   AMIR — single-file portfolio
+   GSAP 3.12 (cdnjs) + vanilla JS, no build step
+   ============================================================ */
+(function(){
+"use strict";
+
+var isTouch = window.matchMedia("(pointer:coarse)").matches;
+if (isTouch) document.documentElement.classList.add("touch");
+var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+var $  = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+var page    = $("#page"),
+    spacer  = $("#spacer"),
+    works   = $("#works"),
+    worksPin= $(".works-pin"),
+    stage   = $("#stage"),
+    carouselEl = $("#carousel"),
+    cards   = $$(".wcard"),
+    heroName= $(".hero-name");
+
+var vw = innerWidth, vh = innerHeight;
+var targetY = 0, curY = 0, velY = 0, docH = 0;
+var worksTop = 0, worksH = 0;
+var revealEls = [];
+var heroArt = $(".hero-art");
+var heroDone = false;
+
+/* ---------- tiny tween helper ---------- */
+var tweens = [];
+function tween(dur, fn, ease){
+  tweens.push({ t0: performance.now(), dur: dur, fn: fn, ease: ease || function(x){ return 1 - Math.pow(1 - x, 3); } });
+}
+function runTweens(now){
+  for (var i = tweens.length - 1; i >= 0; i--){
+    var tw = tweens[i];
+    var p = Math.min(1, (now - tw.t0) / tw.dur);
+    tw.fn(tw.ease(p));
+    if (p >= 1) tweens.splice(i, 1);
+  }
+}
+
+/* ---------- measurement ---------- */
+function measure(){
+  vw = innerWidth; vh = innerHeight;
+  worksTop = works.offsetTop;
+  worksH   = works.offsetHeight;
+  docH = page.scrollHeight;
+  if (!isTouch) spacer.style.height = docH + "px";
+  revealEls = $$(".rv").map(function(el){
+    var top = 0, n = el;
+    while (n && n !== page){ top += n.offsetTop; n = n.offsetParent; }
+    return { el: el, top: top };
+  });
+}
+
+/* ============================================================
+   Hero — GSAP name reveal (plays once on load)
+   ============================================================ */
+/* ---------- intro: waterdrop → ripples → name surfaces ---------- */
+var introEl = $("#intro");
+if (introEl){
+  if (reducedMotion){
+    introEl.classList.add("gone");
+  } else {
+    var itl = gsap.timeline({ onComplete: function(){ introEl.classList.add("gone"); } });
+    itl.to(".in-drop", { attr: { cy: 300 }, scaleY: 1.4, transformOrigin: "50% 100%", duration: 0.65, ease: "power2.in" }, 0.15)
+       .set(".in-drop", { opacity: 0 })
+       .to(".in-sp-a", { attr: { cx: 262, cy: 252 }, opacity: 0.9, duration: 0.28, ease: "power1.out" }, 0.8)
+       .to(".in-sp-b", { attr: { cx: 338, cy: 258 }, opacity: 0.9, duration: 0.28, ease: "power1.out" }, 0.8)
+       .to(".in-splash", { attr: { cy: 306 }, opacity: 0, duration: 0.34, ease: "power1.in" }, 1.08)
+       .to(".in-rp", {
+          attr: { r: 265 }, opacity: 0.75, strokeWidth: 0.4, duration: 1.5,
+          ease: "power2.out", stagger: 0.14,
+          onStart: function(){ gsap.set(".in-rp", { strokeWidth: 2.2 }); }
+        }, 0.8)
+       .to(".in-rp", { opacity: 0, duration: 0.6, ease: "power1.out", stagger: 0.1 }, 1.5)
+       .to(introEl, { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 1.35);
+  }
+}
+
+if (heroName){
+  if (reducedMotion){
+    gsap.set(heroName, { opacity: 1, filter: "blur(0px)", x: 0, y: 0, scale: 1 });
+    heroDone = true;
+  } else {
+    gsap.set(heroName, { xPercent: -50, yPercent: -50, x: 0, y: 10, scale: 0.96, opacity: 0, filter: "blur(10px)" });
+    gsap.timeline({ delay: 1.5, onComplete: function(){ heroDone = true; } }).to(heroName, {
+      opacity: 1, filter: "blur(0px)", x: 0, y: 0, scale: 1,
+      duration: 0.9, ease: "back.out(1.4)"
+    });
+  }
+}
+var setNameY = heroName ? gsap.quickSetter(heroName, "y", "px") : null;
+if (heroName && reducedMotion) {
+  /* xPercent/yPercent still needed for centering even without motion */
+  gsap.set(heroName, { xPercent: -50, yPercent: -50 });
+}
+
+/* ============================================================
+   Works — diagonal 3D carousel, scroll-spun + draggable
+   ============================================================ */
+var CARD_STEP = 360 / cards.length, RADIUS = 560;
+var dragRot = 0, dragVel = 0, dragging = false, dragX = 0;
+var tiltX = 0, tiltY = 0, tiltTX = 0, tiltTY = 0;
+var centerIdx = 0;
+var mobileWorks = matchMedia("(max-width:680px)");
+var TOTAL = pad2(cards.length);
+
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function setRadius(){ RADIUS = vw < 900 ? 270 : 310; }
+setRadius();
+
+/* ---------- gameplay media slots ----------
+   drop media/<name>.mp4 (or .webm/.gif) into the repo and it fades in over
+   the card panel. no file yet, no element: the panel just stays as it is. */
+$$(".wcard-prev[data-media]").forEach(function(slot){
+  var src = slot.getAttribute("data-media");
+  var isVid = /\.(mp4|webm|mov)$/i.test(src);
+  var el = document.createElement(isVid ? "video" : "img");
+  el.className = "wcard-media";
+  el.addEventListener("error", function(){ el.remove(); });
+  if (isVid){
+    el.muted = true; el.loop = true; el.playsInline = true; el.preload = "metadata";
+    el.setAttribute("muted", ""); el.setAttribute("playsinline", "");
+    el.addEventListener("loadeddata", function(){ el.classList.add("ready"); syncMedia(); });
+  } else {
+    el.alt = "";
+    el.addEventListener("load", function(){ el.classList.add("ready"); });
+  }
+  el.src = src;
+  slot.appendChild(el);
+});
+
+/* only the centre card's clip runs — four looping videos inside a live 3D
+   carousel is more GPU than this page should be asking for */
+function syncMedia(){
+  cards.forEach(function(card, i){
+    var v = card.querySelector("video.wcard-media");
+    if (!v) return;
+    if (i === centerIdx){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+    else v.pause();
+  });
+}
+
+var downCard = null, downX = 0, downY = 0, dragDist = 0;
+stage.addEventListener("pointerdown", function(e){
+  downCard = e.target.closest ? e.target.closest("a.wcard-tilt") : null;
+  downX = e.clientX; downY = e.clientY; dragDist = 0;
+  dragging = true; dragX = e.clientX; dragVel = 0;
+  stage.classList.add("dragging");
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener("pointermove", function(e){
+  var r = stage.getBoundingClientRect();
+  tiltTY = ((e.clientX - r.left) / r.width  - 0.5) *  10;
+  tiltTX = ((e.clientY - r.top)  / r.height - 0.5) * -10;
+  if (!dragging) return;
+  dragDist = Math.max(dragDist, Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY));
+  var dx = e.clientX - dragX; dragX = e.clientX;
+  if (!mobileWorks.matches){ dragRot += dx * 0.28; dragVel = dx * 0.28; }
+});
+function endDrag(e){
+  dragging = false; stage.classList.remove("dragging");
+  if (e && e.type === "pointerup" && downCard && dragDist < 8){
+    window.open(downCard.href, "_blank", "noopener");
+  }
+  downCard = null;
+}
+stage.addEventListener("pointerup", endDrag);
+stage.addEventListener("pointercancel", endDrag);
+stage.addEventListener("pointerleave", function(){ tiltTX = 0; tiltTY = 0; });
+/* whole cards navigate via pointerup above; block the native click so it can't double-fire.
+   keyboard activation (detail 0) still goes through natively. */
+stage.addEventListener("click", function(e){
+  if (e.detail !== 0 && e.target.closest && e.target.closest("a.wcard-tilt")) e.preventDefault();
+}, true);
+
+var worksCount = $("#works-count");
+stage.addEventListener("scroll", function(){
+  if (!mobileWorks.matches) return;
+  var mid = stage.scrollLeft + stage.clientWidth / 2, best = 0, bd = 1e9;
+  cards.forEach(function(c, i){
+    var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+    if (d < bd){ bd = d; best = i; }
+  });
+  if (best !== centerIdx){
+    cards[centerIdx].classList.remove("center");
+    centerIdx = best;
+    cards[centerIdx].classList.add("center");
+    syncMedia();
+  }
+  worksCount.textContent = pad2(best + 1) + " / " + TOTAL;
+}, { passive: true });
+
+var wEase = 1; /* 0 = off-stage, 1 = fully arrived; set per-frame in raf */
+
+function renderCarousel(prog){
+  if (mobileWorks.matches) return;
+  /* extra spin while entering/leaving so the ring swings into place */
+  var rot = -prog * 360 + dragRot + (1 - wEase) * 70;
+  var best = 0, bestCos = -2;
+  cards.forEach(function(card, i){
+    var ang = i * CARD_STEP + rot;
+    var rad = ang * Math.PI / 180;
+    var c = Math.cos(rad);
+    if (c > bestCos){ bestCos = c; best = i; }
+    card.style.transform = "rotateY(" + ang + "deg) translateZ(" + RADIUS + "px)";
+    card.style.opacity = (0.05 + 0.95 * Math.pow(Math.max(0, c), 0.75)).toFixed(3);
+    var inner = card.firstElementChild;
+    var s = 0.86 + 0.22 * Math.max(0, c);
+    var tx = 0, ty = 0;
+    if (i === centerIdx){ tx = tiltX; ty = tiltY; }
+    inner.style.transform = "scale(" + s.toFixed(3) + ") rotateX(" + tx.toFixed(2) + "deg) rotateY(" + ty.toFixed(2) + "deg)";
+  });
+  if (best !== centerIdx){
+    cards[centerIdx].classList.remove("center");
+    centerIdx = best;
+    cards[centerIdx].classList.add("center");
+    worksCount.textContent = pad2(centerIdx + 1) + " / " + TOTAL;
+    syncMedia();
+  }
+}
+cards[0].classList.add("center");
+
+/* ============================================================
+   Scroll plumbing
+   ============================================================ */
+addEventListener("scroll", function(){ targetY = window.scrollY || window.pageYOffset; }, { passive: true });
+
+$$("[data-goto]").forEach(function(a){
+  a.addEventListener("click", function(e){
+    e.preventDefault();
+    var t = $("#" + a.getAttribute("data-goto"));
+    if (!t) return;
+    var y = t.offsetTop;
+    if (a.getAttribute("data-goto") === "works") y += vh * 0.2;
+    if (isTouch) window.scrollTo({ top: y, behavior: "smooth" });
+    else window.scrollTo(0, y);
+  });
+});
+
+/* ---------- magnetic hover ---------- */
+var magnets = $$(".magnetic");
+if (!isTouch) addEventListener("mousemove", function(e){
+  magnets.forEach(function(el){
+    var r = el.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var dx = e.clientX - cx, dy = e.clientY - cy;
+    var d = Math.hypot(dx, dy);
+    if (d < 90) el.style.transform = "translate(" + (dx * 0.22).toFixed(1) + "px," + (dy * 0.22).toFixed(1) + "px)";
+    else if (el.style.transform) el.style.transform = "translate(0,0)";
+  });
+}, { passive: true });
+
+/* ============================================================
+   Main loop
+   ============================================================ */
+var lastT = performance.now(), frame = 0;
+
+function raf(now){
+  requestAnimationFrame(raf);
+  var dt = Math.min(50, now - lastT); lastT = now;
+  var t = now / 1000;
+  frame++;
+
+  runTweens(now);
+
+  /* scroll lerp */
+  if (isTouch) curY = window.scrollY || 0;
+  else {
+    var k = 1 - Math.pow(0.001, dt / 1000); // ~smooth lerp, framerate independent
+    curY += (targetY - curY) * Math.min(1, k * 7);
+    if (Math.abs(targetY - curY) < 0.05) curY = targetY;
+    /* velocity skew — the page shears a touch with scroll speed */
+    var skew = reducedMotion ? 0 : Math.max(-1.3, Math.min(1.3, velY * 0.0038));
+    page.style.transform = "translate3d(0," + (-curY).toFixed(2) + "px,0) skewY(" + skew.toFixed(3) + "deg)";
+  }
+  velY = velY * 0.9 + (targetY - curY) * 0.1;
+
+  /* scroll effects: layered hero parallax */
+  if (!reducedMotion && curY < vh * 1.3){
+    if (heroArt){
+      heroArt.style.transform = "translate3d(0," + (curY * 0.28).toFixed(1) + "px,0)";
+      heroArt.style.opacity = Math.max(0, 0.88 - (curY / vh) * 0.75).toFixed(3);
+    }
+    if (setNameY && heroDone) setNameY(-curY * 0.16);
+  }
+
+  /* works pin + carousel spin */
+  var wprog = 0;
+  if (worksH > vh){
+    var pinEnd = worksTop + worksH - vh;
+    var raw = (curY - worksTop) / (worksH - vh);
+    wprog = Math.max(0, Math.min(1, raw));
+    if (!isTouch && worksPin){
+      var pinY = Math.max(0, Math.min(worksH - vh, curY - worksTop));
+      worksPin.style.transform = "translate3d(0," + pinY.toFixed(2) + "px,0)";
+    }
+    /* stage entrance / exit — fade + swing in, dissolve out, both directions */
+    if (!mobileWorks.matches){
+      var vIn  = Math.max(0, Math.min(1, (curY - (worksTop - vh * 0.9)) / (vh * 0.75)));
+      var vOut = Math.max(0, Math.min(1, (curY - pinEnd) / (vh * 0.75)));
+      var wvis = Math.min(vIn, 1 - vOut);
+      wEase = wvis * wvis * (3 - 2 * wvis); // smoothstep
+      worksPin.style.opacity = wEase.toFixed(3);
+      if (carouselEl){
+        /* free-floating tilt: slow drift + mouse lean + scroll-velocity dip */
+        var fx = 8, fz = -5;
+        if (!reducedMotion){
+          fx = 8 + Math.sin(t * 0.22) * 4.5 + tiltX * 0.55
+                 + Math.max(-5, Math.min(5, velY * 0.015));
+          fz = -5 + Math.sin(t * 0.17 + 1.7) * 4.5 + tiltY * 0.35;
+        }
+        carouselEl.style.transform =
+          "translateY(" + ((1 - wEase) * vh * 0.12).toFixed(1) + "px)" +
+          " rotateX(" + fx.toFixed(2) + "deg) rotateZ(" + fz.toFixed(2) + "deg)" +
+          " scale(" + (0.72 + 0.28 * wEase).toFixed(3) + ")";
+      }
+    } else {
+      wEase = 1;
+    }
+  }
+  dragRot += dragVel * (dragging ? 0 : 1);
+  if (!dragging) dragVel *= 0.94;
+  tiltX += (tiltTX - tiltX) * 0.12;
+  tiltY += (tiltTY - tiltY) * 0.12;
+  renderCarousel(wprog);
+
+  /* reveals */
+  if (frame % 4 === 0){
+    for (var i = 0; i < revealEls.length; i++){
+      if (!revealEls[i].done && curY + vh * 0.88 > revealEls[i].top){
+        revealEls[i].el.classList.add("in");
+        revealEls[i].done = true;
+      }
+    }
+  }
+
+}
+
+/* ---------- resize ---------- */
+var rsT = null;
+addEventListener("resize", function(){
+  clearTimeout(rsT);
+  rsT = setTimeout(function(){
+    vw = innerWidth; vh = innerHeight;
+    setRadius();
+    measure();
+    /* mobile deck manages its own layout — clear desktop stage styles */
+    if (mobileWorks.matches){
+      if (worksPin) worksPin.style.opacity = "";
+      if (carouselEl) carouselEl.style.transform = "";
+    }
+  }, 120);
+});
+
+/* ---------- boot ---------- */
+measure();
+targetY = curY = window.scrollY || 0;
+requestAnimationFrame(raf);
+setTimeout(measure, 400);
+setTimeout(measure, 1500);
+
+})();
+</script>
+</body>
+</html>
